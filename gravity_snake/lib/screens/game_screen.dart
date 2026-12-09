@@ -85,7 +85,7 @@ class _GameScreenState extends State<GameScreen> {
       setState(() {
         game.move();
 
-        if (game.gameOver || game.boardCompleted) {
+        if (game.gameOver || game.boardCompleted || game.gameWon) {
           timer.cancel();
           isPlaying = false;
         }
@@ -127,7 +127,7 @@ class _GameScreenState extends State<GameScreen> {
         color: color,
         borderRadius: BorderRadius.circular(3),
       ),
-      child: position == game.apple && !game.boardCompleted
+      child: position == game.apple && !game.boardCompleted && !game.gameWon
           ? const FittedBox(child: Text('🍎'))
           : null,
     );
@@ -162,6 +162,23 @@ class _GameScreenState extends State<GameScreen> {
                   ),
                 ],
               ),
+              const SizedBox(height: 10),
+
+              Text(
+                'Manzanas: ${game.score ~/ 10}/20',
+                style: const TextStyle(fontSize: 15, color: Colors.white70),
+              ),
+
+              const SizedBox(height: 8),
+
+              LinearProgressIndicator(
+                value: (game.score / 200).clamp(0.0, 1.0).toDouble(),
+                backgroundColor: const Color(0xFF30243D),
+                color: const Color(0xFF9664D4),
+                minHeight: 8,
+                borderRadius: BorderRadius.circular(10),
+              ),
+
               const SizedBox(height: 12),
 
               // Muestra el tablero del juego
@@ -205,10 +222,14 @@ class _GameScreenState extends State<GameScreen> {
                   ),
                 ),
 
-              if (game.boardCompleted)
+              if (game.gameWon || game.boardCompleted)
                 const Text(
-                  '¡Tablero completado!',
-                  style: TextStyle(color: Colors.greenAccent, fontSize: 22),
+                  '¡Has ganado!',
+                  style: TextStyle(
+                    color: Colors.greenAccent,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
 
               const Icon(

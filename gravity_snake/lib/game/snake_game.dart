@@ -25,6 +25,8 @@ class SnakeGame {
   bool gameOver = false;
   bool boardCompleted = false;
 
+  bool gameWon = false;
+
   SnakeGame() {
     reset();
   }
@@ -43,6 +45,7 @@ class SnakeGame {
     level = 1;
     gameOver = false;
     boardCompleted = false;
+    gameWon = false;
 
     generateApple();
   }
@@ -71,7 +74,7 @@ class SnakeGame {
 
   // Cambia la dirección evitando movimientos opuestos
   void changeDirection(Direction newDirection) {
-    if (gameOver || boardCompleted) return;
+    if (gameOver || boardCompleted || gameWon) return;
 
     if (direction == Direction.up && newDirection == Direction.down) return;
 
@@ -86,7 +89,7 @@ class SnakeGame {
 
   // Actualiza la posición de la serpiente
   void move() {
-    if (gameOver || boardCompleted) return;
+    if (gameOver || boardCompleted || gameWon) return;
 
     direction = nextDirection;
 
@@ -138,10 +141,15 @@ class SnakeGame {
     if (eatsApple) {
       score += 10;
 
-      // Aumenta el nivel cada cinco manzanas
+      // Actualiza el nivel del jugador
       level = min(4, (score ~/ 50) + 1);
 
-      generateApple();
+      // Comprueba si el jugador alcanza la victoria
+      if (score >= 200) {
+        gameWon = true;
+      } else {
+        generateApple();
+      }
     } else {
       snake.removeLast();
     }
