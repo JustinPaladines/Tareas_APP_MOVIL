@@ -4,6 +4,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
 import '../game/snake_game.dart';
 
 class GameScreen extends StatefulWidget {
@@ -126,14 +129,26 @@ class _GameScreenState extends State<GameScreen> {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              Text(
-                'Puntuación: ${game.score}',
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Puntos: ${game.score}',
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text(
+                    'Nivel: ${game.level}',
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFFD0A6FF),
+                    ),
+                  ),
+                ],
               ),
-
               const SizedBox(height: 12),
 
               // Muestra el tablero del juego

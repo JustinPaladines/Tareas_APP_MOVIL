@@ -15,6 +15,7 @@ class SnakeGame {
   Direction nextDirection = Direction.right;
 
   int score = 0;
+  int level = 1;
   bool gameOver = false;
   bool boardCompleted = false;
 
@@ -33,6 +34,7 @@ class SnakeGame {
     direction = Direction.right;
     nextDirection = Direction.right;
     score = 0;
+    level = 1;
     gameOver = false;
     boardCompleted = false;
 
@@ -129,6 +131,10 @@ class SnakeGame {
     // Aumenta la longitud al comer una manzana
     if (eatsApple) {
       score += 10;
+
+      // Aumenta el nivel cada cinco manzanas
+      level = min(4, (score ~/ 50) + 1);
+
       generateApple();
     } else {
       snake.removeLast();
