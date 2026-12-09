@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:sensors_plus/sensors_plus.dart';
 
 import '../game/snake_game.dart';
 
@@ -17,6 +18,29 @@ class _GameScreenState extends State<GameScreen> {
 
   Timer? timer;
   bool isPlaying = false;
+  StreamSubscription<AccelerometerEvent>? accelerometerSubscription;
+
+  // lectura del acelerómetro
+  @override
+  void initState() {
+    super.initState();
+
+    accelerometerSubscription =
+        accelerometerEventStream(
+          samplingPeriod: const Duration(milliseconds: 100),
+        ).listen(
+          (event) {
+            debugPrint(
+              'X: ${event.x.toStringAsFixed(2)} '
+              'Y: ${event.y.toStringAsFixed(2)} '
+              'Z: ${event.z.toStringAsFixed(2)}',
+            );
+          },
+          onError: (Object error) {
+            debugPrint('Error del acelerómetro: $error');
+          },
+        );
+  }
 
   // Inicia una nueva partida
   void startGame() {
@@ -39,10 +63,11 @@ class _GameScreenState extends State<GameScreen> {
     });
   }
 
-  // Libera el temporizador al cerrar la pantalla
+  // Libera los recursos al cerrar la pantalla
   @override
   void dispose() {
     timer?.cancel();
+    accelerometerSubscription?.cancel();
     super.dispose();
   }
 
