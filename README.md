@@ -73,16 +73,17 @@ El archivo generado se encuentra en:
 
 ## Capturas de pantalla
 
-<img width="751" height="1600" alt="image" src="https://github.com/user-attachments/assets/32090d64-7d62-4897-9ad9-16a8c395ad6e" />
+pantalla inicia:
+<img width="377" height="765" alt="image" src="https://github.com/user-attachments/assets/42d79539-9be6-4341-898d-bd467653a38f" />
 
-  
-<img width="765" height="1600" alt="image" src="https://github.com/user-attachments/assets/a40b56a7-b8cb-41f5-b734-899f01de3a79" />
+juego comenzado:
+<img width="369" height="757" alt="image" src="https://github.com/user-attachments/assets/2bbcd25a-63c3-465c-a506-674d36c5b77d" />
 
+botón pausa:
+<img width="373" height="772" alt="image" src="https://github.com/user-attachments/assets/5231806b-637b-4a07-b8d8-1e3fa30551d0" />
 
-<img width="776" height="1600" alt="image" src="https://github.com/user-attachments/assets/92e12a4a-49da-4caa-a4e4-839ae3e9acef" />
-
-
-<img width="763" height="1600" alt="image" src="https://github.com/user-attachments/assets/0bd8425e-9136-4d8f-9c01-bf6bce66a84b" />
+perdida de nivel:
+<img width="374" height="778" alt="image" src="https://github.com/user-attachments/assets/602a0738-7411-4fee-88a5-23a02a00b5e3" />
 
 
 ## Autor
