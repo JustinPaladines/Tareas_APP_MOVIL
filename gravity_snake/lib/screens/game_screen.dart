@@ -1,0 +1,177 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+import '../game/snake_game.dart';
+
+class GameScreen extends StatefulWidget {
+  const GameScreen({super.key});
+
+  @override
+  State<GameScreen> createState() => _GameScreenState();
+}
+
+class _GameScreenState extends State<GameScreen> {
+  final SnakeGame game = SnakeGame();
+
+  Timer? timer;
+  bool isPlaying = false;
+
+  // Inicia una nueva partida
+  void startGame() {
+    timer?.cancel();
+
+    setState(() {
+      game.reset();
+      isPlaying = true;
+    });
+
+    timer = Timer.periodic(const Duration(milliseconds: 250), (timer) {
+      setState(() {
+        game.move();
+
+        if (game.gameOver || game.boardCompleted) {
+          timer.cancel();
+          isPlaying = false;
+        }
+      });
+    });
+  }
+
+  // Libera el temporizador al cerrar la pantalla
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
+  }
+
+  // Construye cada celda del tablero
+  Widget buildCell(int index) {
+    final int x = index % SnakeGame.columns;
+    final int y = index ~/ SnakeGame.columns;
+
+    final position = Point<int>(x, y);
+
+    Color color = const Color(0xFF21182D);
+
+    if (position == game.snake.first) {
+      color = const Color(0xFFD0A6FF);
+    } else if (game.snake.contains(position)) {
+      color = const Color(0xFF9664D4);
+    }
+
+    return Container(
+      margin: const EdgeInsets.all(0.5),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(3),
+      ),
+      child: position == game.apple && !game.boardCompleted
+          ? const FittedBox(child: Text('🍎'))
+          : null,
+    );
+  }
+
+  // Construye los botones provisionales de dirección
+  Widget directionButton(IconData icon, Direction direction) {
+    return IconButton(
+      onPressed: isPlaying ? () => game.changeDirection(direction) : null,
+      icon: Icon(icon),
+      iconSize: 30,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Gravity Snake'), centerTitle: true),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              Text(
+                'Puntuación: ${game.score}',
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              const SizedBox(height: 12),
+
+              // Muestra el tablero del juego
+              Expanded(
+                child: Center(
+                  child: AspectRatio(
+                    aspectRatio: SnakeGame.columns / SnakeGame.rows,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: const Color(0xFF9664D4),
+                          width: 2,
+                        ),
+                      ),
+                      child: GridView.builder(
+                        physics: const NeverScrollableScrollPhysics(),
+                        padding: EdgeInsets.zero,
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: SnakeGame.columns,
+                            ),
+                        itemCount: SnakeGame.rows * SnakeGame.columns,
+                        itemBuilder: (context, index) {
+                          return buildCell(index);
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              if (game.gameOver)
+                const Text(
+                  '¡Has perdido!',
+                  style: TextStyle(
+                    color: Colors.redAccent,
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+              if (game.boardCompleted)
+                const Text(
+                  '¡Tablero completado!',
+                  style: TextStyle(color: Colors.greenAccent, fontSize: 22),
+                ),
+
+              // Controles manuales para probar el juego
+              directionButton(Icons.keyboard_arrow_up, Direction.up),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  directionButton(Icons.keyboard_arrow_left, Direction.left),
+                  directionButton(Icons.keyboard_arrow_down, Direction.down),
+                  directionButton(Icons.keyboard_arrow_right, Direction.right),
+                ],
+              ),
+
+              const SizedBox(height: 8),
+
+              ElevatedButton(
+                onPressed: startGame,
+                child: Text(
+                  isPlaying ? 'Reiniciar partida' : 'Iniciar partida',
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
