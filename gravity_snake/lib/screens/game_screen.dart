@@ -4,9 +4,6 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
-
 import '../game/snake_game.dart';
 
 class GameScreen extends StatefulWidget {
@@ -65,6 +62,8 @@ class _GameScreenState extends State<GameScreen> {
   double sensitivity = 3.0;
 
   // Inicia una nueva partida
+
+  // Inicia una nueva partida
   void startGame() {
     timer?.cancel();
 
@@ -73,7 +72,16 @@ class _GameScreenState extends State<GameScreen> {
       isPlaying = true;
     });
 
-    timer = Timer.periodic(const Duration(milliseconds: 350), (timer) {
+    startTimer();
+  }
+
+  // Controla el movimiento automático de la serpiente
+  void startTimer() {
+    timer?.cancel();
+
+    timer = Timer.periodic(Duration(milliseconds: game.speed), (timer) {
+      final previousLevel = game.level;
+
       setState(() {
         game.move();
 
@@ -82,6 +90,11 @@ class _GameScreenState extends State<GameScreen> {
           isPlaying = false;
         }
       });
+
+      // Actualiza la velocidad cuando cambia el nivel
+      if (isPlaying && game.level != previousLevel) {
+        startTimer();
+      }
     });
   }
 

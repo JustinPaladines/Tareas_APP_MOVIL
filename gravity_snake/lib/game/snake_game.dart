@@ -16,6 +16,12 @@ class SnakeGame {
 
   int score = 0;
   int level = 1;
+
+  // Calcula el tiempo entre movimientos según el nivel
+  int get speed {
+    return 350 - ((level - 1) * 50);
+  }
+
   bool gameOver = false;
   bool boardCompleted = false;
 
