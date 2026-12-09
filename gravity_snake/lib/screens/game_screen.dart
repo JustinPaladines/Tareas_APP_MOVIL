@@ -70,7 +70,7 @@ class _GameScreenState extends State<GameScreen> {
       isPlaying = true;
     });
 
-    timer = Timer.periodic(const Duration(milliseconds: 250), (timer) {
+    timer = Timer.periodic(const Duration(milliseconds: 350), (timer) {
       setState(() {
         game.move();
 
@@ -114,15 +114,6 @@ class _GameScreenState extends State<GameScreen> {
       child: position == game.apple && !game.boardCompleted
           ? const FittedBox(child: Text('🍎'))
           : null,
-    );
-  }
-
-  // Construye los botones provisionales de dirección
-  Widget directionButton(IconData icon, Direction direction) {
-    return IconButton(
-      onPressed: isPlaying ? () => game.changeDirection(direction) : null,
-      icon: Icon(icon),
-      iconSize: 30,
     );
   }
 
@@ -192,16 +183,18 @@ class _GameScreenState extends State<GameScreen> {
                   style: TextStyle(color: Colors.greenAccent, fontSize: 22),
                 ),
 
-              // Controles manuales para probar el juego
-              directionButton(Icons.keyboard_arrow_up, Direction.up),
+              const Icon(
+                Icons.screen_rotation,
+                size: 32,
+                color: Color(0xFF9664D4),
+              ),
 
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  directionButton(Icons.keyboard_arrow_left, Direction.left),
-                  directionButton(Icons.keyboard_arrow_down, Direction.down),
-                  directionButton(Icons.keyboard_arrow_right, Direction.right),
-                ],
+              const SizedBox(height: 8),
+
+              const Text(
+                'Inclina el celular para mover la serpiente',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 14, color: Colors.white70),
               ),
 
               const SizedBox(height: 8),
