@@ -21,6 +21,8 @@ class _GameScreenState extends State<GameScreen> {
   StreamSubscription<AccelerometerEvent>? accelerometerSubscription;
 
   // lectura del acelerómetro
+
+  // Inicia el control mediante el acelerómetro
   @override
   void initState() {
     super.initState();
@@ -30,17 +32,34 @@ class _GameScreenState extends State<GameScreen> {
           samplingPeriod: const Duration(milliseconds: 100),
         ).listen(
           (event) {
-            debugPrint(
-              'X: ${event.x.toStringAsFixed(2)} '
-              'Y: ${event.y.toStringAsFixed(2)} '
-              'Z: ${event.z.toStringAsFixed(2)}',
-            );
+            if (!isPlaying) return;
+
+            final double x = event.x;
+            final double y = event.y;
+
+            // Detecta la inclinación horizontal
+            if (x.abs() > y.abs()) {
+              if (x > sensitivity) {
+                game.changeDirection(Direction.left);
+              } else if (x < -sensitivity) {
+                game.changeDirection(Direction.right);
+              }
+            } else {
+              // Detecta la inclinación vertical
+              if (y > sensitivity) {
+                game.changeDirection(Direction.down);
+              } else if (y < -sensitivity) {
+                game.changeDirection(Direction.up);
+              }
+            }
           },
           onError: (Object error) {
             debugPrint('Error del acelerómetro: $error');
           },
         );
   }
+
+  double sensitivity = 3.0;
 
   // Inicia una nueva partida
   void startGame() {
