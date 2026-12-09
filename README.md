@@ -73,16 +73,20 @@ El archivo generado se encuentra en:
 
 ## Capturas de pantalla
 
-pantalla inicia:
+# pantalla inicia:
+
 <img width="377" height="765" alt="image" src="https://github.com/user-attachments/assets/42d79539-9be6-4341-898d-bd467653a38f" />
 
-juego comenzado:
+# juego comenzado:
+
 <img width="369" height="757" alt="image" src="https://github.com/user-attachments/assets/2bbcd25a-63c3-465c-a506-674d36c5b77d" />
 
-botón pausa:
+# botón pausa:
+
 <img width="373" height="772" alt="image" src="https://github.com/user-attachments/assets/5231806b-637b-4a07-b8d8-1e3fa30551d0" />
 
-perdida de nivel:
+# perdida de nivel:
+
 <img width="374" height="778" alt="image" src="https://github.com/user-attachments/assets/602a0738-7411-4fee-88a5-23a02a00b5e3" />
 
 
