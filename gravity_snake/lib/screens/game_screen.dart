@@ -18,6 +18,7 @@ class _GameScreenState extends State<GameScreen> {
 
   Timer? timer;
   bool isPlaying = false;
+  bool isPaused = false;
   StreamSubscription<AccelerometerEvent>? accelerometerSubscription;
 
   // lectura del acelerómetro
@@ -32,7 +33,7 @@ class _GameScreenState extends State<GameScreen> {
           samplingPeriod: const Duration(milliseconds: 100),
         ).listen(
           (event) {
-            if (!isPlaying) return;
+            if (!isPlaying || isPaused) return;
 
             final double x = event.x;
             final double y = event.y;
@@ -64,16 +65,33 @@ class _GameScreenState extends State<GameScreen> {
   // Inicia una nueva partida
 
   // Inicia una nueva partida
-  void startGame() {
+// Inicia una nueva partida
+void startGame() {
+  timer?.cancel();
+
+  setState(() {
+    game.reset();
+    isPlaying = true;
+    isPaused = false;
+  });
+
+  startTimer();
+}
+
+// Pausa o reanuda la partida
+void togglePause() {
+  if (!isPlaying) return;
+
+  setState(() {
+    isPaused = !isPaused;
+  });
+
+  if (isPaused) {
     timer?.cancel();
-
-    setState(() {
-      game.reset();
-      isPlaying = true;
-    });
-
+  } else {
     startTimer();
   }
+}
 
   // Controla el movimiento automático de la serpiente
   void startTimer() {
@@ -252,6 +270,14 @@ class _GameScreenState extends State<GameScreen> {
                 onPressed: startGame,
                 child: Text(
                   isPlaying ? 'Reiniciar partida' : 'Iniciar partida',
+                ),
+              ),
+
+              if (isPlaying)
+              ElevatedButton(
+                onPressed: togglePause,
+                child: Text(
+                  isPaused ? 'Reanudar partida' : 'Pausar partida',
                 ),
               ),
             ],
